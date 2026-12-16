@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Pine green from the brand name, with neutrals tinted towards it so photos and UI sit together. */
+  :root {
+    --bg: 243 246 243; --surface: 255 255 255; --subtle: 233 239 234; --line: 218 228 220;
+    --fg: 17 34 28; --muted: 86 103 95;
+    --accent: 16 104 76; --on-accent: 255 255 255; --deep: 9 46 35;
+    --ok: 21 128 72; --warn: 161 94 8; --bad: 188 48 50;
+    --clean: 176 104 12; --wash: 28 101 170; --bed: 112 82 168; --issue: 188 78 50;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 10 17 14; --surface: 17 27 23; --subtle: 27 40 34; --line: 39 56 48;
+    --fg: 233 242 237; --muted: 147 168 157;
+    --accent: 92 199 154; --on-accent: 5 26 18; --deep: 8 36 27;
+    --ok: 90 205 140; --warn: 236 180 84; --bad: 255 126 128;
+    --clean: 236 176 90; --wash: 116 180 240; --bed: 180 156 232; --issue: 240 146 118;
+    color-scheme: dark;
+  }
+  body { @apply bg-bg font-sans text-fg antialiased; }
+  h1, h2, h3 { letter-spacing: -0.025em; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-fg transition
+      placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:bg-subtle;
+  }
+  .input[aria-invalid='true'] { @apply border-bad; }
+  .panel { @apply min-w-0 rounded-xl border border-line bg-surface; }
+  .link { @apply text-sm font-medium text-accent underline-offset-4 hover:underline; }
+  .btn-solid { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition hover:opacity-90; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-fg transition hover:border-fg/40; }
+}
+
+/* Front-page sections ease in as they are scrolled to, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+}
+@keyframes reveal { from { transform: translateY(32px); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

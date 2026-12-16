@@ -176,12 +176,3 @@ Backend environment variables on Render (never committed to the repository):
 
 A push to `main` redeploys automatically. To use a different backend, change the URL in
 `frontend/vercel.json`.
-
-## Photo credits
-
-Photos from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license).
-Image IDs on images.unsplash.com: hero `photo-1522202176988-66273c2fd55f`, kitchen `photo-1556912172-45b7abe8b7e1`,
-laundry `photo-1604335399105-a0c585fd81a1`, bedroom `photo-1540518614846-7eded433c457`,
-room `photo-1595526114035-0d45ed16cfbf`, lounge `photo-1554995207-c18c203602cb`,
-house `photo-1600607687939-ce8a6c25118c`, repair `photo-1621905251189-08b45d6a269e`,
-workspace `photo-1600210492486-724fe5c67fb0`.

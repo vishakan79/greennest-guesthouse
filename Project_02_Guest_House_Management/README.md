@@ -3,6 +3,18 @@
 A full-stack web application with separate **Admin** and **Resident (User)** panels for weekly kitchen
 cleaning, washing machine usage, bed vacancy, guest house location, and issue reporting with HR escalation.
 
+## Live demo
+
+| | Link |
+|---|---|
+| Application (Vercel) | https://greennest-guesthouse-frontend.vercel.app |
+| API (Render, public status board) | https://greennest-guesthouse.onrender.com/api/public/board |
+| Source code | https://github.com/vishakan79/greennest-guesthouse |
+
+The server runs on Render's free plan and sleeps when idle, so the **first request can take about a
+minute**. Sign in with the demo credentials below. The demo is public and shared: please do not enter
+real personal data.
+
 ## Technologies
 
 | Layer | Used |
@@ -133,19 +145,20 @@ A folder has only the layers its feature needs (for example, the dashboard store
 The browser only talks to Vercel. Vercel forwards `/api/*` to the Java server on Render, which stores
 everything, photos included, in PostgreSQL on Neon.
 
-1. **GitHub:** push this folder (the one containing this README) to a new repository.
-2. **Render:** New → Web Service → pick the repository. Root Directory `backend`, Language `Docker`,
-   Region Singapore, Health Check Path `/api/public/board`. Environment variables:
-   - `DB_URL` = `jdbc:postgresql://<neon-host>/neondb?sslmode=require`
-   - `DB_USERNAME` = the Neon role (`neondb_owner`)
-   - `DB_PASSWORD` = the Neon password
-3. **Point the frontend at it:** in `frontend/vercel.json` replace `https://CHANGE-ME.invalid` with the
-   Render URL, then commit and push.
-4. **Vercel:** Add New → Project → the same repository, Root Directory `frontend`, then Deploy.
+| Part | Host | Settings |
+|---|---|---|
+| Frontend | Vercel | Root Directory `Project_02_Guest_House_Management/frontend`; rewrites are in `vercel.json` |
+| Backend | Render (Docker, Singapore) | Root Directory `Project_02_Guest_House_Management/backend` |
+| Database | Neon PostgreSQL (Singapore) | Tables and demo data are created on first start |
 
-Never commit the database password. On Render's free plan the server sleeps when idle, so the first
-request after a pause can take about a minute. A public deployment has public demo passwords, so do
-not enter real personal data.
+Backend environment variables on Render (never committed to the repository):
+
+* `DB_URL` = `jdbc:postgresql://<neon-host>/neondb?sslmode=require`
+* `DB_USERNAME` = the Neon role
+* `DB_PASSWORD` = the Neon password
+
+A push to `main` redeploys automatically. To use a different backend, change the URL in
+`frontend/vercel.json`.
 
 ## Photo credits
 

@@ -63,6 +63,23 @@ open a **new tab** (not "duplicate tab") to use a second account side by side.
 3. Priya → Issues → **Raise issue** with a photo. Admin → Issues → **Forward to HR** → record the reply → **Mark Resolved**.
 4. Priya sees the new status and the full timeline.
 
+## API testing (Postman)
+
+The collection [`postman/GreenNest_API.postman_collection.json`](postman/GreenNest_API.postman_collection.json)
+covers the REST API in 42 ordered requests. Import it into Postman and send them in number order: the
+login tokens and record IDs are saved automatically. `baseUrl` points to the live Render server, so
+running it adds sample records to the demo data. For requests 24 and 31, choose a photo under
+**Body → form-data**.
+
+**Admin login**
+![Admin login returns 200 with a token and the user](postman/screenshots/01-login-admin.png)
+
+**Resident login**
+![Resident login returns 200](postman/screenshots/02-login-resident.png)
+
+**Start the washing machine**
+![Washing machine shows in use by Priya with the start time](postman/screenshots/03-washing-start.png)
+
 ## Implemented features
 
 **Light and dark mode** – switch on every screen; the choice is remembered.

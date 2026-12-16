@@ -178,3 +178,17 @@ Backend environment variables on Render (never committed to the repository):
 
 A push to `main` redeploys automatically. To use a different backend, change the URL in
 `frontend/vercel.json`.
+
+### Deployment screenshots
+
+**Vercel: frontend in production**
+![Vercel shows the production deployment as Ready](Project_02_Guest_House_Management/docs/screenshots/vercel-overview.png)
+
+**Render: backend live**
+![Render deploy log ending with the service live](Project_02_Guest_House_Management/docs/screenshots/render-live.png)
+
+**Render: environment variables (values hidden)**
+![Render environment variables with masked values](Project_02_Guest_House_Management/docs/screenshots/render-env.png)
+
+**Neon: PostgreSQL monitoring**
+![Neon monitoring page showing the database active](Project_02_Guest_House_Management/docs/screenshots/neon-monitoring.png)

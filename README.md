@@ -173,7 +173,7 @@ everything, photos included, in PostgreSQL on Neon.
 Backend environment variables on Render (never committed to the repository):
 
 * `DB_URL` = `jdbc:postgresql://<neon-host>/neondb?sslmode=require`
-* `DB_USERNAME` = the Neon role
+* `DB_USERNAME` = `neondb_owner`
 * `DB_PASSWORD` = the Neon password
 
 A push to `main` redeploys automatically. To use a different backend, change the URL in
